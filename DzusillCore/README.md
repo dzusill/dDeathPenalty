@@ -172,6 +172,34 @@ insert-or-update is generated per dialect, so it runs unchanged on MySQL and Pos
 To stay storage-agnostic, use `SqlDataStore<V>`, a SQL-backed implementation of the same
 `DataStore` interface as `YamlDataStore`, so a feature can swap YAML for SQL with no code changes.
 
+## Optional integrations (hooks)
+
+Soft dependencies (Vault, PlaceholderAPI, EssentialsX, …) are fully optional. Declare them in
+`plugin.yml` under `softdepend`, keep their APIs at Maven `provided` scope, and register each hook
+**lazily by plugin name** so the hook class is only loaded when the plugin is actually installed:
+
+```java
+HookManager hooks = new HookManager(plugin);
+hooks.register("Vault", VaultHook::new);
+hooks.register("PlaceholderAPI", PlaceholderApiHook::new);
+```
+
+The factory (constructor reference) runs only after the presence check, so a hook that imports a
+soft-dependency's API types never triggers `NoClassDefFoundError` when that plugin is absent. This
+is what lets the same template power trivial plugins (none of these installed) and full ones.
+
+Resolve a hook only when it is active:
+
+```java
+hooks.get(VaultHook.class).ifPresent(vault -> {
+    Economy economy = vault.economy();
+    // ...
+});
+```
+
+Add a new integration by extending `PluginHook` (presence check + `setup()` are handled by the
+base class) and registering it the same way.
+
 ## Testing
 
 `mvn test` runs the MockBukkit + JUnit 5 suite. Integration tests load `ExamplePlugin` through
