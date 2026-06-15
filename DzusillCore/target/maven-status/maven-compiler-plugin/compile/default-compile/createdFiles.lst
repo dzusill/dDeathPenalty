@@ -65,7 +65,6 @@ me/dzusill/core/database/MySqlDatabase.class
 me/dzusill/core/event/ListenerRegistry.class
 me/dzusill/core/command/argument/ArgumentParser$Spec.class
 me/dzusill/core/message/Messages.class
-me/dzusill/core/config/Config$Pair.class
 me/dzusill/core/database/query/Statements.class
 me/dzusill/core/service/ServiceRegistry.class
 me/dzusill/core/hook/HookManager.class

@@ -13,11 +13,12 @@ place.
 
 ## Quickstart
 
-1. Copy the project and rename it (`artifactId`, `name` in [pom.xml](pom.xml), the `main` in
-   [plugin.yml](src/main/resources/plugin.yml)).
-2. Replace the `me.dzusill.core.example` package with your own plugin class and modules. The
+1. Copy the project (use the **Use this template** button on GitHub or clone it).
+2. Rename the project: update `groupId`, `artifactId`, and `name` in [pom.xml](pom.xml), and
+   the `main` class path in [plugin.yml](src/main/resources/plugin.yml).
+3. Replace the `me.dzusill.core.example` package with your own plugin class and modules. The
    example package is a working reference and can be deleted once you have your own.
-3. Build: `mvn package`. The shaded jar lands in `target/`.
+4. Build: `mvn package`. The shaded jar lands in `target/`.
 
 A minimal plugin entry point:
 
