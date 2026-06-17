@@ -1,48 +1,79 @@
 # Installation
 
-## 1. Clone the repository
+## 1. Create your project from the template
 
-DzusillCore lives inside the `IdeaProjects` monorepo. Clone the whole repository and navigate into the framework subfolder:
+On GitHub, click **Use this template → Create a new repository** to generate a fresh repo with all the framework files. Then clone your new repo locally:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_PLUGIN.git
+cd YOUR_PLUGIN
+```
+
+Alternatively, clone DzusillCore directly if you want to inspect or contribute to the framework itself:
 
 ```bash
 git clone https://github.com/kavicka/IdeaProjects.git
 cd IdeaProjects/DzusillCore
 ```
 
-## 2. Build the JAR
+## 2. Rename the project
+
+Open `pom.xml` and update these three values to match your plugin:
+
+```xml
+<groupId>com.yourname</groupId>
+<artifactId>YourPlugin</artifactId>
+<name>YourPlugin</name>
+```
+
+Then update the `main` class path in `src/main/resources/plugin.yml`:
+
+```yaml
+main: com.yourname.yourplugin.YourPlugin
+```
+
+## 3. Replace the example package
+
+The `me.dzusill.core.example` package is a fully working reference plugin. Once you understand the structure:
+
+1. Create your own package (e.g. `com.yourname.yourplugin`).
+2. Extend `CorePlugin` and implement `modules()`.
+3. Delete the `example` package.
+
+See [Your First Plugin](first-plugin.md) for a step-by-step walkthrough.
+
+## 4. Build the JAR
 
 ```bash
 mvn package
 ```
 
-Maven will download all dependencies on the first run. Subsequent builds are fast. The output JAR is:
+Maven downloads all dependencies on first run. Output JAR:
 
 ```
-target/DzusillCore-1.0.0.jar
+target/YourPlugin-1.0.0.jar
 ```
 
-This is a **fat/shaded JAR**: HikariCP is relocated to `me.dzusill.core.lib.hikari` and both the MySQL Connector/J and PostgreSQL JDBC driver are bundled inside so no external driver installation is required.
+This is a **fat/shaded JAR** — HikariCP is relocated to `me.dzusill.core.lib.hikari` and both MySQL and PostgreSQL JDBC drivers are bundled inside.
 
-## 3. Drop into your server
-
-Copy `DzusillCore-1.0.0.jar` into your Paper server's `plugins/` folder and restart.
+## 5. Drop into your server
 
 ```bash
-cp target/DzusillCore-1.0.0.jar /path/to/server/plugins/
+cp target/YourPlugin-1.0.0.jar /path/to/server/plugins/
 ```
 
-## 4. Run the tests (optional)
+Restart the Paper server. The plugin loads and prints a startup banner.
 
-The project ships with a JUnit 5 + MockBukkit + H2 test suite. Run it with:
+## 6. Run the tests (optional)
 
 ```bash
 mvn test
 ```
 
-All 27 tests should pass. See [Testing](../testing.md) for details.
+All tests should pass. See [Testing](../testing.md) for details.
 
 ---
 
 ## GitBook.com sync note
 
-The GitHub remote is the `IdeaProjects` monorepo and `DzusillCore` is a subfolder (not a top-level repo). When connecting GitBook.com to this repository, set the **root directory** of the book to `DzusillCore/` in the GitBook integration settings so GitBook reads `.gitbook.yaml` from the correct path.
+If this project is inside a monorepo (e.g. `IdeaProjects/DzusillCore`), set the **Monorepo root** to `DzusillCore/` in GitBook's GitHub integration settings so GitBook reads `.gitbook.yaml` from the correct path.
