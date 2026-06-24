@@ -1,0 +1,97 @@
+# ============================================================================
+#  DeathPenalty configuration
+#  Punishment model: on death a player ALWAYS loses what is configured here.
+#
+#  Resolution order (each layer deep-merges over the previous):
+#     default  ->  worlds.<world>  ->  groups.<group the player has>
+#  A player is matched to a group via the permission  deathpenalty.group.<name>
+#  The first group (top-to-bottom in this file) the player has wins.
+#
+#  Bypass permissions (also per-world, e.g. deathpenalty.exempt.world_nether):
+#     deathpenalty.exempt   -> dies with no penalty, gets the exempt message
+#     deathpenalty.ignore   -> plugin does nothing at all for this player
+# ============================================================================
+
+settings:
+  # How often (seconds) cached stats are flushed to stats.yml.
+  stats-save-interval-seconds: 300
+  # If true, operators (OPs) are completely ignored by the plugin.
+  ignore-ops: false
+
+# Default penalty profile. Every key here can be overridden per world / per group.
+default:
+  enabled: true
+
+  money:
+    enabled: true
+    # PERCENT = percentage of the player's balance; FIXED = a flat amount.
+    mode: PERCENT
+    amount: 10.0
+    # Clamp the computed loss. min/max in currency units, max: -1 disables the cap.
+    min: 0.0
+    max: -1.0
+    # Multiplier applied when the player was killed by another player (PvP).
+    pvp-multiplier: 1.0
+
+  exp:
+    enabled: true
+    # true  = keep all levels and exp (no drop)
+    # false = use lose-levels below
+    keep: false
+    # -1  = vanilla behaviour (exp drops on the ground)
+    #  0  = wipe all levels/exp on respawn
+    #  N  = remove N levels on respawn
+    lose-levels: -1
+
+  items:
+    # VANILLA       = normal drops
+    # KEEP          = keep full inventory (nothing drops)
+    # CLEAR         = destroy everything (no drops)
+    # RANDOM_DROP   = keep inventory but drop 'random-count' random stacks
+    # RANDOM_DELETE = keep inventory but destroy 'random-count' random stacks
+    mode: VANILLA
+    random-count: 1
+
+  respawn:
+    # -1 = leave untouched. Health is in half-hearts (max 20), food 0-20.
+    set-health: -1.0
+    set-food: -1
+    # Format: "EFFECT:durationTicks:amplifier"  (amplifier 0 = level I)
+    potion-effects: []
+    # - "SLOWNESS:200:0"
+
+  monster:
+    enabled: false
+    # List of mobs to spawn. Each entry can have its own type, count, and options.
+    mobs:
+      - type: ZOMBIE
+        count: 1
+        # Copy the victim's armor + held item onto this mob.
+        equip-victim-gear: false
+        # After the player respawns this mob will hunt them down.
+        target-player: false
+
+  money-item:
+    enabled: false
+    # Bukkit Material name for the item dropped at the death location.
+    material: GOLD_INGOT
+    # Items dropped = ceil(money_lost / currency-per-item).
+    currency-per-item: 100.0
+    # Override: drop exactly this many items regardless of money lost. -1 = use currency-per-item.
+    fixed-count: -1
+
+  # Console commands run on death. Placeholders: %player% %world% %money_lost%
+  commands: []
+  # - "say %player% died in %world% and lost %money_lost%"
+
+# Per-world overrides. Only list the keys you want to change.
+worlds:
+  world_nether:
+    money:
+      amount: 25.0
+
+# Per-permission-group overrides (deathpenalty.group.<name>). First match wins.
+groups:
+  vip:
+    money:
+      amount: 5.0

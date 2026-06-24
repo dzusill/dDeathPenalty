@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: me.dzusill.deathpenalty.penalty.ProfileResolverTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.592 s -- in me.dzusill.deathpenalty.penalty.ProfileResolverTest

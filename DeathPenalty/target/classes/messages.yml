@@ -1,0 +1,24 @@
+# MiniMessage format. <prefix> is replaced by the prefix below.
+# Named placeholders use %name% syntax.
+prefix: "<gray>[<red>dDeathPenalty</red>]</gray> "
+
+# --- framework keys (used by DzusillCore command/dispatch internals) ---
+no-permission: "<prefix><red>You don't have permission to do that."
+players-only: "<prefix><red>Only players can use this command."
+player-not-found: "<prefix><red>Player <yellow>%name%</yellow> was not found."
+invalid-usage: "<prefix><yellow>Usage: <white>%usage%"
+invalid-number: "<prefix><red>'<yellow>%input%</yellow>' is not a valid number."
+command-error: "<prefix><red>Something went wrong running that command."
+reload-success: "<prefix><green>Configuration reloaded."
+reload-failed: "<prefix><red>Reload failed — check the console."
+
+# --- death penalty messages ---
+# Placeholders: %money_lost% %world% %killer%
+penalty-money: "<prefix><red>You died and lost <yellow>%money_lost%</yellow>."
+penalty-exempt: "<prefix><green>You kept everything — you're exempt in <yellow>%world%</yellow>."
+
+# /deathpenalty check
+# Placeholders: %player% %deaths% %money_lost%
+check-header: "<gold><st>------</st> <yellow>dDeathPenalty</yellow> <st>------</st>"
+check-line: "<gray>%player%<dark_gray>: <white>%deaths%</white> deaths, lost <yellow>%money_lost%</yellow>"
+check-usage: "<prefix><yellow>Usage: <white>/%label% check [player]"

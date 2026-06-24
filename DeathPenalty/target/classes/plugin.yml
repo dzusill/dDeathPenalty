@@ -1,0 +1,27 @@
+name: dDeathPenalty
+version: '1.1.0'
+main: me.dzusill.deathpenalty.DeathPenaltyPlugin
+api-version: '1.21'
+description: Punishment-style death penalty plugin built on DzusillCore
+authors: [dzusill]
+softdepend: [Vault, Essentials, PlaceholderAPI, WorldGuard]
+# Commands are registered at runtime via DzusillCore's CommandRegistry — no command block needed.
+permissions:
+  deathpenalty.admin:
+    description: Access to /deathpenalty admin subcommands
+    default: op
+    children:
+      deathpenalty.reload: true
+      deathpenalty.check: true
+  deathpenalty.reload:
+    description: Reload the configuration
+    default: op
+  deathpenalty.check:
+    description: Check death-penalty stats
+    default: op
+  deathpenalty.exempt:
+    description: Keep everything on death, free of charge (per-world via deathpenalty.exempt.<world>)
+    default: false
+  deathpenalty.ignore:
+    description: Disable the plugin entirely for this player (per-world via deathpenalty.ignore.<world>)
+    default: false
